@@ -1,0 +1,33 @@
+FAST-NUCES
+37
+BS Final Year Project Handbook 2023
+Body Chapters
+Conclusions and/ or Recommendations
+Present a summary of what you found in the results section. Here 
+you should describe the techniques that you used for each 
+analysis and the results of each analysis. 
+Conclusions are broad generalizations that focus on addressing 
+the questions to answer which the project was undertaken. 
+Recommendations are your choices for strategies or tactics 
+based on your conclusions. Quite often authors are tempted to 
+speculate on outcomes that cannot be supported by the ﬁndings. 
+Do not draw any conclusions or make any recommendations that 
+your work cannot clearly support.
+References 
+This section should list all existing information sources used in 
+the FYP.  It is important to allow the reader to see all of the 
+sources used and enable the reader to further explore these 
+sources to verify the information presented.
+Appendix/ces
+This section should include all supporting information from the 
+project that was not included in the body of the report.  You 
+should include surveys, complex statistical calculations, certain 
+detailed tables, and other such information in an appendix.  The 
+information presented in this section is important to support the 
+work presented in the body of the report but would make it more 
+diﬃcult to read and understand the work if presented within the 
+body of the report. Appendixes may include maps, graphs, 
+charts, or other helpful material.
+Cite the appendix items in the report narrative (write "see 
+Appendix A") and organize appendices (e.g., Appendix A, 
+Appendix B, etc.)

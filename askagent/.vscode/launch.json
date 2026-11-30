@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Build index (ingest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "askagent.ingest",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "2. Ask a question (CLI, with trace)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "askagent.cli",
+      "args": ["--trace", "Can I still withdraw from a course on 9 December 2026?"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "3. Ask in mock mode (no API key needed)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "askagent.cli",
+      "args": ["--trace", "What is the minimum CGPA to avoid academic warning?"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src", "LLM_BACKEND": "mock" }
+    },
+    {
+      "name": "4. Streamlit demo",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "5. Draw the LangGraph graph",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "askagent.graph",
+      "args": ["--draw", "docs/graph.png"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "6. Evaluation (V1 V2 V3)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/run_eval.py",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    }
+  ]
+}

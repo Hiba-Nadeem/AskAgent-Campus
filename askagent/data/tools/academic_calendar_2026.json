@@ -1,0 +1,42 @@
+{
+  "_note": "Dates copied from the three 2026 calendars in data/corpus (cal_*). Entries marked derived=true are not printed in a calendar; they are worked out from a rule, named in 'rule'.",
+  "semesters": {
+    "spring_2026": {
+      "source_doc": "cal_spring_2026_quiz_exam_schedule_lahore",
+      "campus_note": "Lahore campus quiz and exam schedule",
+      "classes_start": "2026-01-19",
+      "last_day_of_classes": "2026-05-08",
+      "makeup_week": ["2026-05-11", "2026-05-15"],
+      "final_exams": ["2026-05-18", "2026-06-06"],
+      "results": "2026-06-08",
+      "deadlines": {
+        "add_drop": {"date": "2026-01-30", "derived": true, "rule": "Rule 4.19: add/drop requests within the first two weeks of a regular semester (end of week 2)"},
+        "withdraw": {"date": "2026-05-15", "derived": true, "rule": "Rule 4.25: last day of the makeup week"}
+      }
+    },
+    "summer_2026": {
+      "source_doc": "cal_summer_2026_academic_plan",
+      "classes_start": "2026-06-15",
+      "last_day_of_classes": "2026-08-07",
+      "final_exams": ["2026-08-10", "2026-08-12"],
+      "results": "2026-08-17",
+      "deadlines": {
+        "add_drop": {"date": "2026-06-20", "derived": false},
+        "withdraw": {"date": "2026-08-07", "derived": false}
+      }
+    },
+    "fall_2026": {
+      "source_doc": "cal_fall_2026_academic_plan",
+      "classes_start": "2026-08-17",
+      "last_day_of_classes": "2026-12-04",
+      "makeup_week": ["2026-12-07", "2026-12-11"],
+      "final_exams": ["2026-12-14", "2027-01-08"],
+      "results": "2027-01-11",
+      "deadlines": {
+        "add_drop": {"date": "2026-08-28", "derived": false},
+        "freeze": {"date": "2026-09-07", "derived": false},
+        "withdraw": {"date": "2026-12-11", "derived": false}
+      }
+    }
+  }
+}

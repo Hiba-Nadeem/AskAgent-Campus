@@ -1,0 +1,39 @@
+BS Final Year Project Handbook 2023
+S.#| Deliverable/ | Week # | Deliverable/ Presentation
+Evaluation
+research items
+approved _ by the
+Supervisor)
+SRS (if applicable)
+Iteration — |
+Design of the proposed
+approach (framework/
+heuristic/ —algorithm/
+protocol/ mathematical-
+model _ etc.). The
+approach is proposed
+either by a Supervisor
+or by the group (in
+consultation with the
+supervisor
+5 | Final FYP-1 15 FYP Report (version 2.0)
+Evaluation (with corrections)
+Adding
+
+Subsequent iterations
+(after the 1“ iteration)
+Development project
+Working Code +
+Demonstration
+R&D-based Project
+Working code to
+demonstrate the
+implementation of a
+part of the proposed
+solution.
+
+Any number of re-evaluations may be scheduled by the FYP
+
+Coordinator(s) as per the recommendations of the panel(s).
+
+18 FAST-NUCES

@@ -1,0 +1,35 @@
+FAST-NUCES
+38
+BS Final Year Project Handbook 2023
+Any tables, ﬁgures, form, or other materials that are not totally 
+central to the analysis but that need to be shown are placed in the 
+Appendix.
+Footnotes/ End Notes
+Footnotes are located at the bottom of a page. End notes are like 
+footnotes but are located at the back rather than the bottom of 
+each page. These would include all of the references for all works 
+cited in the review of related literature or any other sections of the 
+report as well as the references for quotations, either direct or 
+indirect, taken from other sources, or any footnote comments that 
+might have been included. These are listed in numeric order as 
+presented in the text. 
+1. Lani Arredondo (1999) Business Presentations, 
+McGraw-Hill, pp. 23-34.
+2. Jann Schill (1996) On Purpose, Heinemann, 
+Australia, p. 23.
+3. Paul Tench (1981) Pronunciation Skills, 
+Macmillan, p. 23.
+In case an endnote is followed by another citing the same source, 
+only the word: “Ibid” (as above) shall substitute for the entire 
+text. If the page no. is diﬀerent, then the page number shall 
+appear after the word: “Ibid”. For example:
+1. Jann Schill (1996) On Purpose, Heinemann, Australia,  
+p. 23.
+    Ibid., p. 54.
+In case the same source comes to be mentioned after a few 
+interrupting sources, then the word “op cit” would suﬃce 
+(mentioned earlier is written), followed by the page number.
+Bibliography or Literature Cited
+Bibliography will appear in alphabetic order of the authors' 
+surnames. Author's surname shall come ﬁrst as is the case in the 
+catalogues of libraries.

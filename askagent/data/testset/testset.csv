@@ -1,0 +1,5 @@
+q_id,question,type,reference_answer,source_doc_ids,tool_name,tool_args,expected_tool_result
+EX01,What is the deadline to withdraw from a course?,docs,The deadline is the last day of the makeup week of every semester (Rule 4.25).,ar2026_ch04_registration,,,
+EX02,"I got A in a 3 credit course, B+ in a 3 credit course and C in a 4 credit course. What is my SGPA?",tool,"(3x4.00 + 3x3.33 + 4x2.00) / 10 = 2.999, so an SGPA of 3.00.",ar2026_ch02_grading_and_gpa_calculations,cgpa,"{""courses"": [{""credit_hours"": 3, ""grade"": ""A""}, {""credit_hours"": 3, ""grade"": ""B+""}, {""credit_hours"": 4, ""grade"": ""C""}]}",3.0
+EX03,Can I still withdraw from a course on 9 December 2026?,both,"Yes. In Fall 2026 the withdrawal deadline is 11 Dec 2026, the last day of makeup week (Rule 4.25).",cal_fall_2026_academic_plan;ar2026_ch04_registration,academic_date,"{""action"": ""withdraw"", ""on_date"": ""2026-12-09""}",True
+EX04,What will the tuition fee per credit hour be in 2028?,unanswerable,The documents do not cover this.,,,,

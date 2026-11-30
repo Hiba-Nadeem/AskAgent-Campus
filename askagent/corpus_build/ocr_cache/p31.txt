@@ -1,0 +1,41 @@
+BS Final Year Project Handbook 2023
+4 Job Fair Evaluation (2) 10-12!
+Working System; Iteration deliverables
+(Development FYP) or week
+Presentable results (R&D-based FYP)
+Final Presentation and th
+5 15 k
+os Demonstration (3)
+8. Deliverables: The set of deliverables depends upon the nature of
+the project as follows:
+9. Final Deliverables
+
+I. Report (soft copy of the final report and the complete
+power point FYP presentation).
+
+ii. Reference (reference material like articles, tool
+information etc.).
+
+iii. Code (complete source code of the project).
+
+iv. Application (It is strongly recommended that a web
+application-based FYP is hosted at an appropriate web-
+based platform. Similarly, for mobile application-based
+FYPs, either Android App Store or Apple App Store is
+recommended for hosting).
+
+v. Demonstration (the executable in working order and a
+readme file containing the information about the
+software requirements (tools) and hardware
+requirements for the FYP as well as the instructions or
+the steps (Soft copy of the User manual) for running the
+FYP executable).
+
+Note
+
+1. Exact due dates are announced at the start of a semester.
+
+2. Supervisor/ teams should have their internal deadlines in
+order to meet the external deadlines
+
+28 FAST-NUCES

@@ -1,0 +1,31 @@
+BS Final Year Project Handbook 2023
+Evaluation:
+(A= Excellent, B=Good, C=Satisfactory, D=Not Satisfactory,
+F=Not Accepted )
+(Dev = Development FYP, R&D = R&D-based FYP)
+eka o
+Criteria
+_% faleicio|
+Work completed 30
+(Implementation)
+Work suitable for the
+Job Fair
+(Interface, 30
+Functionality,
+Demonstration)
+Code quality
+(conformance with
+design, plagiarism Dev | 20
+issues, good coding
+practices)
+Level of code
+integration
+(Are all components / 20
+modules fully
+integrated?)
+Preliminary Results
+(in the form of graphs
+/ tables) R&D
+Work suitable for the 30
+Job Fair
+FAST-NUCES 53

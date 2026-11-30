@@ -1,0 +1,41 @@
+BS Final Year Project Handbook 2023
+
+or at the time of the FYP-1 midterm evaluation. The Poster size
+should be 22.5" x 34.5". The posters are placed on open display
+and are evaluated by the Faculty panels.
+
+Step 5: Final FYP-1 Evaluation
+
+Till this stage, it is expected that the FYP groups should at least
+have accomplished 45% implementation of their projects.
+Students are expected to complete the iteration-2 deliverables
+(the exact number of iterations to be completed in FYP-1
+depends on the supervisor, but it is recommended that there
+should at least be 2 iterations).
+
+Every group submits the FYP-1 report and delivers a
+presentation and demonstration of the work done publicly in
+front of a faculty panel, as per the schedule announced by the
+FYP coordinators. The report should also include the plan of the
+work to be done in the next semester (for FYP-2). The detailed
+contents of the report are according to the requirements of an
+FYP and are decided by the supervisor and the group. The basic
+format and the guidelines for an FYP report is given at the end of
+this handbook. The report and the presentation are graded by the
+supervisor and the faculty panel.
+
+Step 6. Preparation of FYP-1 Grade
+
+The FYP coordinators prepare the FYP-1 result. The grades are
+released only after the submission of FYP-1 report (in soft form).
+Every submission is verified and it is accepted only after the
+approval of the supervisor.
+
+The set of deliverables (described in Table 2 below) depends
+upon the nature of the project. Every deliverable is mandatory.
+However, for an exceptional case, an alternate can be defined in
+consultation with the supervisor and in intimation to the FYP
+coordinators (at least a week before the submission deadline).
+Every submitted deliverable must include a supervisor's
+approval form duly signed by the supervisor. The submission
+24 FAST-NUCES

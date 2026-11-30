@@ -1,0 +1,60 @@
+BS Final Year Project Handbook 2023
+S.#| Deliverable/ | Week # | Deliverable/ Presentation
+Evaluation
+
+Interaction
+
+Overview Diagram
+
+For DB Representation:
+
+Schema Design/ ER
+
+Diagram
+
+Data Structure Design
+
+Algorithm Design
+
+Development Phase:
+Comments, Naming
+Conventions,
+
+Static Analysis of
+Code, etc., Unit Test
+Suites or Test Cases
+
+Maintenance Phase:
+
+CI/ CD
+
+Deployment Diagram
+
+System-Level Test Suites,
+
+Test
+
+Cases (Validation and
+
+Testing)
+
+SVN or GitHub
+
+Configuration/ Setup and
+
+Tool Manual
+
+Working Code +
+
+Demonstration (for this
+
+iteration)
+
+R&D-Based Project
+Introduction (of the
+problem domain and the
+research problem)
+Literature Survey (of at
+least 5 most relevant
+
+FAST-NUCES 17

@@ -1,0 +1,33 @@
+BS Final Year Project Handbook 2023
+Students should ideally complete 1-2 iterations in FYP-1 (all
+combining for around 45% of the Project work). Remaining
+iterations are completed in FYP-2, thus completing the FYP
+project.
+A sample execution of FYP-1 is given in Table la. FYP-2
+follows the same pattern as given in Table 1b.
+Table 1a: FYP-1
+S.#| Deliverable/ | Week # | Deliverable/ Presentation
+Evaluation
+1 FYP 2 Proposal Defense
+Proposal
+Defense
+2 FYP poster 7 Submission of Poster on
+submission SLATE
+3 FYP Poster Posters are displayed in
+Evaluation public area and = are
+evaluated (can be done at
+the time of midterm
+evaluation)
+4 Midterm FYP Report (version 1.0)
+. Development Project
+Evaluation . ..
+Project Vision
+Research on_ related/
+existing products
+Use Cases/ Use Case
+Diagram, SSD, SRS,
+Test Plan (Test Level,
+Testing Techniques),
+Software Development
+Plan, Wireframes, UI
+FAST-NUCES 15

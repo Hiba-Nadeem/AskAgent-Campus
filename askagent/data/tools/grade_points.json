@@ -1,0 +1,18 @@
+{
+  "source": "FAST Undergraduate Academic Rules 2026, Rule 2.3 (doc_id ar2026_ch02_grading_and_gpa_calculations)",
+  "points": {
+    "A+": 4.00, "A": 4.00, "A-": 3.67,
+    "B+": 3.33, "B": 3.00, "B-": 2.67,
+    "C+": 2.33, "C": 2.00, "C-": 1.67,
+    "D+": 1.33, "D": 1.00, "F": 0.00
+  },
+  "not_in_gpa": {
+    "W": "Withdrawn: appears on the transcript but does not affect the CGPA (Rule 2.8)",
+    "I": "Incomplete: temporary grade, converts to F if not changed (Rule 2.9)",
+    "S": "Satisfactory (PhD thesis only, Rule 2.11)",
+    "U": "Unsatisfactory (PhD thesis only, Rule 2.11)"
+  },
+  "fail_attendance": {"FA": 0.00},
+  "graduation_min_cgpa": 2.00,
+  "warning_threshold_cgpa": 2.00
+}

@@ -1,0 +1,8 @@
+[structure] 46 documents
+[fidelity] 2256 text units checked against source, 37 not found verbatim (36 in hand-transcribed tables, 1 other)
+   check -> sh2026_03_disciplinary_conduct: The minimum punishment for using unfair means is award of zero marks in that test, assignment, midterm, or fin
+[overlap] 1 document pairs with >50% shared 8-word spans
+   (0.59, 'web_program_bs_ai', 'web_program_bs_ds')
+[facts] 17/17 key facts present
+
+0 problems

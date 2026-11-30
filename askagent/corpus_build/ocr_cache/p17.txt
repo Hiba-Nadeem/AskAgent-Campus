@@ -1,0 +1,41 @@
+BS Final Year Project Handbook 2023
+
+5. The Process
+
+The students are required to register in the FYP-1 as a course on
+Flex. Once the students are registered on Flex, they become part
+of the FYP-1 process.
+
+5.1 An Agile and Iterative FYP Process
+
+The main goal is to move away from the lengthy requirements
+and the design process and adopt a more balanced approach,
+especially as there is no implementation in FYP-1. The students
+are required to perform the complete cycles of requirements to
+analysis and design followed by the implementation in both
+FYP-1 and FYP-2. FYP-1 and FYP-2 are divided into iterations.
+5.2 FYP Iteration
+
+Iteration is a unit of work. FYP-1 and FYP-2 are now composed
+ofa number of iterations. The size and duration of an iteration are
+to be decided by the project supervisors.
+
+In case of a development project, in every iteration, students pick
+a few use cases, expand and design them, followed by the
+implementation, before moving on to the next set of use cases.
+Students may use proxies and stubs where needed (for use case
+dependency). For every iteration, an FYP group should follow
+the standard analysis and design approach studied in the course
+work. Every iteration should result in a working product that can
+be demonstrated.
+
+In case of an R&D-based project, in the first iteration, an FYP
+group designs the proposed mechanism/ heuristic/ algorithm/
+protocol/ mathematical-model, etc. and in the remaining
+iterations, the group implements a part of the proposed
+mechanism/ heuristic/ algorithm/ protocol/ mathematical-
+model, etc. Excluding the first iteration, every remaining
+iteration should result in a working code that can be
+demonstrated.
+
+14 FAST-NUCES

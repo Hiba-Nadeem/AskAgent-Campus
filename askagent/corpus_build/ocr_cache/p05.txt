@@ -1,0 +1,38 @@
+BS Final Year Project Handbook 2023
+
+Preface
+
+The National University of Computer and Emerging Sciences
+(FAST-NU) is a pioneer of computing education in the country.
+The University aspires to promote research and development.
+The aim is to produce skilled graduates who are knowledge,
+well- trained, confident, and fully equipped with all necessary
+skills to address the emerging needs of the industry, at the
+national level as well as the international level. The students are
+expected to meet these goals through their enthusiasm,
+intelligence, commitment, and tireless efforts.
+
+The Final Year Project (FYP) provides an excellent opportunity
+to each student in acquiring state of the art knowledge and
+applying it in the various fields of computing. The FYP plays a
+significant role in the accomplishment of overall objectives of
+excellence in undergraduate studies. It also provides a great
+opportunity for team building. This handbook provides
+important guidelines and rules and regulations for the two-
+semester duration of the FYP. Students are expected to follow
+these guidelines to achieve the overall goal of academic
+excellence.
+
+It is envisioned that the students of FAST-NU will be the leaders
+of the research and development activities in the field of
+computing and achieve high accolades. The University team, the
+management, the faculty, and staff will always be available to
+provide support and guidance to the students in this context.
+
+May God give us guidance and prosperity!
+
+Dr Jawwad Ahmed Shamsi
+
+Dean (Faculty of Computing)
+
+02 FAST-NUCES

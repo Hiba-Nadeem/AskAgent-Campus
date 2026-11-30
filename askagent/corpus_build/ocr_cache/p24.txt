@@ -1,0 +1,34 @@
+BS Final Year Project Handbook 2023
+FYP-1 Process
+Step 1: Registration of FYP-1 Groups
+During the semester break, faculty floats the proposals for the
+FYP through FYP coordinators. Students can also propose a
+project of their own, but faculty should formally approve the
+project. The students who are completing their degree in the next
+semester are eligible to register in FYP-1. This means that a
+student must have completed 100 credit hours prior to the
+registration. The Head, FAST School of Computing, can allow
+relaxation of 1 course. Additional relaxation of a second
+course may be allowed by the campus Director.
+A supervisor must be a full time faculty member and may be
+assisted by an external supervisor. The students who are taking
+FYP from an industry/ outside are required to have an internal
+supervisor from the faculty and they need to submit a three page
+(maximum) FYP proposal (whose requirements have been
+mentioned above) to the internal supervisor. An R&D-based
+FYP must include substantial programming effort.
+Once an FYP is registered, no change in FYP, group, or
+supervisor is allowed without the approval of the FYP
+committee. A sample registration form is attached in the forms
+section.
+Step 2: FYP Proposal Defense
+The FYP-1 proposal defense is held within the first 2 weeks of
+the start of a semester and is used for vetting an FYP idea. All
+groups are allocated presentation times and they must appear to
+present their FYP proposals. The FYP coordinators provide the
+format and duration of the presentations. The FYP coordinators
+may create “Faculty Panels” to evaluate the FYPs.
+The faculty panels make decisions related to the approval, re-
+evaluation, or rejection of the FYPs. The FYP groups may be
+asked to modify their FYP scope, etc. In extreme case, a faculty
+FAST-NUCES 21

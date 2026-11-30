@@ -1,0 +1,22 @@
+FAST-NUCES
+40
+BS Final Year Project Handbook 2023
+Indentation
+Indent all quotations comprising 4 or more lines by 5 spaces from 
+left.
+Page Numbers
+Except for the title page, number all pages which come before the 
+ﬁrst page of the body chapters consecutively with lower case 
+roman numerals (i, ii, iii, iv,…). 
+The ﬁrst page with Arabic numeral (1, 2, 3, and so on) starts from 
+the page of the introduction but it is mentioned from page 2 
+onwards.
+Mention page numbers on the top right of the page. The ﬁrst page 
+of each section or chapter will not carry the page number; 
+however, the page number will be counted for the proceeding 
+page.
+Headers
+The header will comprise the title of the Project report. On every 
+odd page will appear the title of the report while on the even 
+pages the title of the chapter or section will be mentioned. The 
+ﬁrst page of every section or chapter shall not carry the header.

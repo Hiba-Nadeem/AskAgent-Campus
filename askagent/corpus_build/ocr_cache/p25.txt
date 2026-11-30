@@ -1,0 +1,43 @@
+BS Final Year Project Handbook 2023
+
+panel may even reject an FYP idea, requiring the students to re-
+register in another FYP.
+
+The FYP coordinators are responsible for gathering all the
+evaluation forms and preparing the results. For every group, the
+feedback provided by the faculty panel is shared with the groups
+and their supervisors. To preserve confidentiality, the comments
+are separately compiled and are forwarded without the names of
+the evaluators.
+
+The steps 1 and 2 must be completed in the first 2 weeks of the
+semester. At the end of the 2" week, the FYP coordinators
+circulate the list of approved projects. Every project is assigned
+to a faculty panel.
+
+The approved projects are then assigned resources in the FYP
+lab. The FYP coordinators and the IT manager collectively
+oversee this allocation.
+
+Note: Requirements for any additional hardware or software
+must be clearly indicated to the FYP committee. An application
+duly approved by the supervisor must be submitted, containing
+the information such as availability and cost of the hardware/
+software resource. Please note that the campus is not obliged
+to provide the required hardware/ software resource and
+such requests are considered on a case-to-case basis.
+
+Step 3: FYP-1 Mid-Term Evaluation
+
+The midterm evaluation is scheduled in the 8" week of a
+semester. The prime motivation behind this evaluation is to
+track the progress of the students and guide them in completing
+the remaining milestones. Hence, the primary focus of this
+evaluation is on the requirements and the design phase of FYP-1.
+FYP groups are required to submit the midterm report in soft
+form.
+
+It is important to note that the number of use cases is not a
+measure for the quality of a project. The groups have to write as
+many use cases as possible to properly document the
+22 FAST-NUCES

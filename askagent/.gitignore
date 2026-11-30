@@ -1,0 +1,23 @@
+# secrets: never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# generated
+.chroma/
+eval/results/
+docs/graph.png
+
+# corpus source files: public PDFs are large, and the 2026 calendars were circulated
+# to students rather than published. Rebuild instructions: corpus_build/CORPUS_README.md
+corpus_build/raw/
+
+# editors / OS
+.DS_Store
+.idea/

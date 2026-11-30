@@ -1,0 +1,41 @@
+BS Final Year Project Handbook 2023
+requirements. For a development FYP that lacks user
+interactions, this number may be quite low. However, if the
+students have only 2-4 use cases (which is the case with some
+development FYPs), they should be prepared to explain what
+they have been spending their time on. Perhaps, they have done
+some implementation, studied some new algorithms, made
+comparisons, etc. In case of the development FYPs, the groups
+should have a working code to demonstrate the implemented
+iteration.
+
+In case of the report of an R&D-based project, the students have
+to focus more on the introduction of the problem domain and the
+research problem along with the related work of at least 5 most
+relevant research items (book chapters, technical reports,
+conference or journal papers, magazine articles etc.). The
+research items must be chosen with the approval of the
+supervisor. The FYP group can include the works that are either
+completed or in progress in the selected area. It is considered
+important that the FYP group should clearly describe the
+comparison of the proposed approach (framework/ heuristic/
+algorithm/ protocol/ mathematical-model) with the related
+works as well as the limitations of the proposed approach. The
+group can either devise the approach under the guidance of the
+supervisor or the approach may entirely be given by the
+supervisor. In both cases, the FYP group should include the
+approach in the report that is submitted for the midterm
+evaluation.
+
+For the evaluations, every group is given around 10 minutes for
+the presentation. The students are required to present the major
+components of their midterm report along with the work
+distribution among them.
+
+Note: The midterm evaluation form is attached at the end of the
+handbook.
+
+Step 4: FYP Poster Evaluation
+
+The FYP Poster evaluation is held in the 8" week of the semester
+FAST-NUCES 23

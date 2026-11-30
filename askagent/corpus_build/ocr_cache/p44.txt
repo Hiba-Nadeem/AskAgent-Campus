@@ -1,0 +1,36 @@
+FAST-NUCES
+41
+BS Final Year Project Handbook 2023
+9. FYP Report Contents
+There are two types of FYPs – R&D and development. 
+Therefore, the basic contents for the two types of reports are 
+given below as a guideline. A speciﬁc and tailored format 
+according to an FYP's need is suggested by a supervisor.
+Development FYP Report Format
+1. Introduction 
+2. Research on existing products
+3. Project Vision 
+3.1. Problem Statement 
+3.2. Business Opportunity 
+3.3. Objectives 
+3.4. Project Scope 
+3.5. Constraints
+3.6. Stakeholders Description
+ 
+3.6.1. Stakeholders Summary
+ 
+3.6.2. Key High Level Goals and Problems of 
+Stakeholders
+4. Software Requirement Speciﬁcations
+4.1. List of Features
+4.2. Functional Requirements
+4.3. Non-Functional Requirements
+5. Iteration Plan
+6. Iteration 1 (all artifacts mentioned in Table 1a)
+7. Iteration 2 (all artifacts mentioned in Table 1a)
+ 
+and so on … (for subsequent iterations)
+8. Implementation Details (not the programming code but the 
+algorithmic and procedural details especially related to the 
+hidden/ backend algorithms that are not covered in the design)
+9. User Manual 

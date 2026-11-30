@@ -1,0 +1,27 @@
+BS Final Year Project Handbook 2023
+without the supervisor's approval form will not be entertained.
+The late submissions are liable to get penalty as decided by the
+FYP committee. The students may get a zero for a late
+submission.
+
+Table 2: List of Milestones for FYP-1
+1 | Proposal Defense: Team, Logo, 2" week
+Team/ Company Namad
+Supervisor(s), Project Title
+Problem Statement, Motivation,
+Expected Outcomes/ Use/ Impact of
+Software
+Type of Project: R&D/
+Development
+Project Scope/ High Level Features
+Tools/ Technologies/ Environment
+Artifacts: FYP Proposal Document
+Presentation Slides
+2 | System Requirements Definition 5'h week
+and Iteration Plan
+System functions and _ features
+(Development FYP)
+Introduction and literature survey
+(R&D-based FYP)
+Submitted directly to Supervisor.
+FAST-NUCES 25

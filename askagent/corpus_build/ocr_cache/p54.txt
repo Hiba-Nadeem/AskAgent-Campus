@@ -1,0 +1,49 @@
+BS Final Year Project Handbook 2023
+Freon
+Criteria
+—*_is|alefolF
+Iteration definition,
+FYP Plan, Work 5
+breakdown
+Presentation
+(Contents, Style, 15
+Confidence, Dress)
+
+FYP Report (Artifacts 5
+
+/ Features)
+
+Demonstration of the D
+
+code (Quality, ev
+
+Conformance with 30
+
+design, User interface
+
+etc.)
+
+FYP Report
+
+(Introduction of
+
+problem domain and
+
+research problem
+
+statement, SRS (if| pep | 55
+
+applicable), Literature
+
+survey of at least 5
+
+research items,
+
+Proposed approach,
+
+experimental
+
+* Justify in case of ticking “Not Accepted”. Any other
+comments/suggestions!
+
+FAST-NUCES 51

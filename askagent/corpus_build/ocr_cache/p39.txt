@@ -1,0 +1,33 @@
+FAST-NUCES
+36
+BS Final Year Project Handbook 2023
+Authors' Declaration
+This states Authors' declaration that the work presented in the 
+report is their own, and has not been submitted/presented 
+previously to any other institution or organization. 
+Abstract (optional) (50 to 125 words)
+Three to ﬁve sentences describing the essence of the work. An 
+abstract is a short, 50-125 words summary of a work. An Abstract 
+should state the purpose, ﬁndings, and conclusions of your work 
+without commenting on or evaluating the work itself. Put the 
+abstract on a separate page that follows the title page.
+Acknowledgments (if any)  
+Executive Summary:
+The executive summary should be one to two pages' overview of 
+the information contained in the FYP report.  It should give the 
+reader an easy reference, in a very brief form, to the important 
+information contained in the report and explained in more detail 
+in the body of the report. People reading the report will use this 
+section as a reference during presentations. 
+Table of Contents 
+The table of contents lists the information contained in the report 
+in the order in which it will be found. All major topics of interest 
+should be listed. 
+Introduction
+The introduction should contain a brief overview of the problem 
+being addressed and the background information needed for the 
+reader to understand the work being done and the reasoning 
+behind it.  After reading the introduction, the reader should know 
+exactly what the report is about, why the work was done, and how 
+this work adds to the knowledge that the reader may have about 
+the topic.

@@ -1,0 +1,18 @@
+FAST-NUCES
+43
+BS Final Year Project Handbook 2023
+2.5. Research Item # 5
+2.5.1. Summary of the research item (1 or 2 
+paragraphs)
+2.5.2. Critical analysis of the research item 
+(Strengths and Weaknesses)
+2.5.3. Relationship to the proposed research work
+Chapter 3.  
+Proposed Approach (Framework/ Heuristic/  
+Algorithm/ Protocol/ Mathematical-model)
+Chapter 4.  Implementation (Simulations or Experiments)
+Chapter 5.  Validation and Testing
+Chapter 6.  Results and Discussion
+Chapter 7.  Conclusions and Future Work
+References
+Appendices

@@ -1,0 +1,36 @@
+BS Final Year Project Handbook 2023
+S.#| Deliverable/ | Week # | Deliverable/ Presentation
+Evaluation
+4 Midterm 8 FYP Report (version 1.0)
+Evaluation Development Proj -_
+Project Vision
+Research on_ related/
+existing products
+Use Cases/ Use Case
+Diagram, SSD, SRS,
+Test Plan (Test Level,
+Testing Techniques),
+Software Development
+Plan, Wireframes, UI
+Screens
+Iteration — |
+Design Phase (Select the
+design that is appropriate
+for your project):
+Structure Design:
+Domain Model/ Class
+Diagram,
+Component Diagram
+Layer Diagram
+Structure Chart
+Behavior Design:
+Flow Diagram, Data
+Flow Diagram
+(DFD), Data
+Dictionary, Activity
+Diagram, Network
+Automata/
+Graphs or State
+Machine, Call Graph
+or Sequence Diagram,
+16 FAST-NUCES

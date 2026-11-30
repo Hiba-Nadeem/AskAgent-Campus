@@ -1,0 +1,47 @@
+BS Final Year Project Handbook 2023
+
+FYP-2 Process
+
+1. Those students who have passed FYP-1 register for the FYP-2
+course on Flex and continue with their allotted FYPs.
+
+2. The academic office provides the official list of registered students
+(in FYP-2) to the FYP coordinators.
+
+3. The mid semester (pre-Job Fair) evaluation is held in the 8" week.
+Each group gives a demonstration of its FYP. The evaluation is
+done by the supervisor and the faculty panel.
+
+4. The preparation for the job fair should be kept in mind as it is the
+earliest stage when recruitment process is initiated and it is
+possible to impress/ attract the companies by showcasing the
+students’ capabilities. Hence, a working system should be ready by
+the 12" week. The FYP coordinators will notify in this regard
+giving a complete schedule of the event.
+
+5. The final evaluation is held in the 15" week. Acomprehensive FYP
+report (in soft form) is submitted before the presentation.
+
+6. Each group submits the final FYP report (in soft form) and all other
+deliverables (also in soft form) in the 18" week to the FYP
+coordinators. The submitted report and deliverables should
+include the corrections and amendments proposed during the final
+evaluation.
+
+7. The final report should follow the format specified by the
+university.
+
+1 Iteration plan and implementation of the 4th
+. . week
+iterations (Development FYP)
+Remaining part of implementation of the
+proposed approach and performance
+evaluation (R&D-based FYP
+Evaluation (1)
+
+3 Remaining iterations (Development 10" week
+FYP) or
+Preliminary results in graphs/Tables
+form (R&D-based FYP
+
+FAST-NUCES 27

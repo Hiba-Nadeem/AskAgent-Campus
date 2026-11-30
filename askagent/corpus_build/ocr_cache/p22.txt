@@ -1,0 +1,36 @@
+BS Final Year Project Handbook 2023
+Table 1b: FYP-2
+S.#| Deliverable/ | Week # | Deliverable/ Presentation
+Evaluation
+1 FYP Pre — 7 Submission of the updated
+: posters.
+ee Preparation of the demos
+(development FYPs).
+Preliminary results
+graphs/tables and __ the
+detailed discussion of the
+results (R&D-based FYPs).
+Submission of the updated
+Report.
+5) FYP Pre — Re-evaluation of FYPs that
+Job Fair fail first evaluation
+(Re-
+evaluation)
+3 Job Fair 12-14 FYP Projects are displayed
+to industry professionals.
+Students prepare and
+submit their CVs, FYP
+descriptions, pictures, and
+posters to be included in
+the Graduate Directory.
+4 | Final FYP-2 15 Complete FYP Report duly
+Evaluation signed by the Supervisor
+adding:
+Development FYP
+Package & Deployment
+Diagrams
+SVN or GitHub
+Google Play (for
+Android-based Mobile
+Applications)
+FAST-NUCES 19
