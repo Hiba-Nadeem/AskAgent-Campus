@@ -33,6 +33,15 @@ def test_unknown_grade_raises():
         cgpa.grade_points("E")
 
 
+def test_updated_cgpa_replaces_even_a_higher_previous_grade():
+    courses = [{"credit_hours": 3, "grade": "C", "previous_grade": "A"},
+               {"credit_hours": 3, "grade": "B"}]
+    result = cgpa.run({"prev_cgpa": 3.0, "prev_credits": 30, "courses": courses})
+    assert result["sgpa"] == 2.5
+    assert result["cgpa"] == 2.82
+    assert result["total_credits"] == 33
+
+
 def test_fall_withdrawal_deadline():
     r = dates.check_deadline("withdraw", "2026-12-09")
     assert r["semester"] == "fall_2026" and r["deadline"] == "2026-12-11"

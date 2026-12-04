@@ -1,8 +1,8 @@
 """LLM-as-judge for Part D: correctness and faithfulness, each 1 to 5.
 
 Use a different model family from the answering model (JUDGE_MODEL in .env).
-The brief requires you to score 10 answers yourselves and report agreement with the judge:
-fill the `human_correctness` / `human_faithfulness` columns in the results CSV for 10 rows.
+Fill the human score columns in the evaluation worksheet, then pass the completed
+CSV to run_eval.py --review to compare the two sets of scores.
 """
 from askagent.llm import get_judge_llm
 
@@ -17,5 +17,7 @@ def judge(question: str, reference: str, answer: str, sources: str) -> dict:
     user = (f"Question: {question}\n\nReference answer: {reference}\n\nSources shown to the assistant:\n"
             f"{sources or '(none)'}\n\nAssistant answer: {answer}")
     out = get_judge_llm().json("judge", JUDGE, user)
-    return {"correctness": int(out.get("correctness", 0)), "faithfulness": int(out.get("faithfulness", 0)),
-            "judge_reason": out.get("reason", "")}
+    scores = {name: out.get(name) for name in ("correctness", "faithfulness")}
+    if any(type(score) is not int or not 1 <= score <= 5 for score in scores.values()):
+        raise ValueError(f"Judge returned invalid scores: {scores!r}")
+    return {**scores, "judge_reason": out.get("reason", "")}

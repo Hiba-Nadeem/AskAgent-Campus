@@ -8,9 +8,10 @@ _collection = None
 def retrieve(query: str, k: int = None) -> list[dict]:
     global _collection
     if _collection is None:
-        _collection = get_collection()
-        if _collection.count() == 0:
+        collection = get_collection()
+        if collection.count() == 0:
             raise RuntimeError("The vector store is empty. Run:  python -m askagent.ingest")
+        _collection = collection
     k = k or settings.top_k
     vec = get_embedder().encode([query])[0].tolist()
     res = _collection.query(query_embeddings=[vec], n_results=k)

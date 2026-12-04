@@ -12,6 +12,12 @@ import re
 from functools import lru_cache
 
 from .config import settings
+from .tools.dates import parse_date
+
+_QUESTION_DATE = re.compile(
+    r"\b(?:\d{4}-\d{2}-\d{2}|\d{1,2} (?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|"
+    r"jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?: 20\d{2})?)\b",
+)
 
 
 def _extract_json(raw: str) -> dict:
@@ -20,24 +26,23 @@ def _extract_json(raw: str) -> dict:
     start = raw.find("{")
     if start == -1:
         raise ValueError(f"no JSON object in reply: {raw[:200]!r}")
-    depth = 0
-    for i, ch in enumerate(raw[start:], start):
-        depth += ch == "{"
-        depth -= ch == "}"
-        if depth == 0:
-            return json.loads(raw[start:i + 1])
-    raise ValueError(f"unbalanced JSON in reply: {raw[:200]!r}")
+    return json.JSONDecoder().raw_decode(raw[start:])[0]
 
 
 class GroqLLM:
-    def __init__(self, model: str, fast_model: str):
+    def __init__(self, model: str, fast_model: str, *, judge: bool = False):
         from langchain_groq import ChatGroq
 
         if not settings.groq_api_key or settings.groq_api_key.startswith("your_"):
             raise RuntimeError("GROQ_API_KEY is not set. Copy .env.example to .env and add your key, "
                                "or set LLM_BACKEND=mock to run offline.")
-        self.main = ChatGroq(model=model, temperature=0, api_key=settings.groq_api_key, max_retries=3)
-        self.fast = ChatGroq(model=fast_model, temperature=0, api_key=settings.groq_api_key, max_retries=3)
+        common = {"temperature": 0, "api_key": settings.groq_api_key, "max_retries": 3}
+        if judge:
+            common["max_tokens"] = 192
+            if model == "qwen/qwen3.8-27b":
+                common["reasoning_effort"] = "none"
+        self.main = ChatGroq(model=model, **common)
+        self.fast = self.main if fast_model == model else ChatGroq(model=fast_model, **common)
 
     def text(self, task: str, system: str, user: str, fast: bool = False) -> str:
         model = self.fast if fast else self.main
@@ -79,8 +84,8 @@ class MockLLM:
         if task == "router":
             if any(w in q for w in self.OUT_OF_SCOPE):
                 return {"route": "out_of_scope", "reason": "mock: off-topic keyword"}
-            needs_tool = bool(re.search(self.TOOL_PATTERN, q) or re.search(r"\d{1,2} \w+ 20\d\d|\d{4}-\d\d-\d\d", q))
-            if needs_tool and any(w in q for w in ("withdraw", "drop", "freeze", "deadline")):
+            needs_tool = bool(re.search(self.TOOL_PATTERN, q))
+            if _QUESTION_DATE.search(q) and any(w in q for w in ("withdraw", "drop", "freeze")):
                 return {"route": "both", "reason": "mock: date question about a rule"}
             return {"route": "tool" if needs_tool else "docs", "reason": "mock"}
         if task == "rewrite":
@@ -97,11 +102,18 @@ class MockLLM:
 
 
 def _mock_tool_args(q: str) -> dict:
-    date = re.search(r"(\d{4}-\d\d-\d\d)", q)
-    if date or "withdraw" in q or "drop" in q or "freeze" in q:
+    date = _QUESTION_DATE.search(q)
+    if any(word in q for word in ("withdraw", "drop", "freeze")):
         action = "withdraw" if "withdraw" in q else "add_drop" if "drop" in q else "freeze"
-        return {"calls": [{"tool": "academic_date", "args": {"action": action, "on_date": date.group(1) if date else None}}]}
-    grades = re.findall(r"\b([abcdf][+-]?)\b in a (\d)", q)
+        on_date = None
+        if date:
+            year = re.search(r"\b20\d{2}\b", q)
+            try:
+                on_date = parse_date(date.group(), default_year=int(year.group()) if year else 2026).isoformat()
+            except ValueError:
+                on_date = date.group()
+        return {"calls": [{"tool": "academic_date", "args": {"action": action, "on_date": on_date}}]}
+    grades = re.findall(r"\b([abcdfwi][+-]?) in an? (\d+) credit", q)
     return {"calls": [{"tool": "cgpa", "args": {"courses": [{"credit_hours": int(c), "grade": g.upper()} for g, c in grades]}}]}
 
 
@@ -116,4 +128,4 @@ def get_llm():
 def get_judge_llm():
     if settings.llm_backend == "mock":
         return MockLLM()
-    return GroqLLM(settings.judge_model, settings.judge_model)
+    return GroqLLM(settings.judge_model, settings.judge_model, judge=True)

@@ -1,5 +1,13 @@
 # Corpus handover: what to check before moving on
 
+## December 4 audit
+
+- The benchmark now has 30 questions. All listed source IDs resolve to local documents, and all ten expected tool outputs were reproduced from their recorded arguments. The four refusal questions describe gaps in the snapshot. [Benchmark](askagent/data/testset/testset.csv)
+- The official fee page confirms the snapshot’s BS tuition, refundable security deposit and refund schedule. [FAST fee structure](https://nu.edu.pk/Admissions/FeeStructure)
+- The official BS CS page confirms 103 earned credits and a CGPA of at least 2.0 for FYP-I. The local 2023 handbook gives 100 credits. The local academic rules also tie eligibility to degree progress and warning status. The applicable rule by batch remains open. [FAST BS CS programme](https://nu.edu.pk/Program/BS%28CS%29)
+- FAST publishes a tentative schedule with general Spring 2027 term and exam dates. The Lahore makeup-week date is still missing, and the public page and detailed plans differ on Fall results and summer withdrawal. The team still needs to confirm scope and precedence. [FAST academic calendar](https://nu.edu.pk/Student/Calender)
+- The original source bundle is absent from the workspace. The course team still needs access to the circulated files for independent comparison.
+
 The corpus is a good starting point for the FAST-NUCES Campus Assistant. It brings together academic rules, the student and FYP handbooks, programme pages, fees, admissions and academic calendars. The metadata and notes on extraction, cleaning and known inconsistencies are also useful. There is no need to start again or replace documents just because they are from different years.
 
 Before we rely on the corpus, we should check that its content is accurate, relevant to the questions we want to support, and clear about when and to whom each source applies. RAG depends on the evidence it retrieves: a well-formed answer can still be wrong if the underlying information is incorrect, incomplete or from the wrong semester.

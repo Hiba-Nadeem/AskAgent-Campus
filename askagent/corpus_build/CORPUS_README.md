@@ -71,7 +71,7 @@ These are in the sources, not extraction errors, so they are kept as published. 
 
 ## Still missing
 
-- **Spring 2027 academic plan:** not issued yet. The date tool covers Spring, Summer and Fall 2026. The Spring 2026 file is a Lahore quiz and exam schedule, so it has no add/drop, freeze or withdrawal dates. For Spring, the tool can apply Rule 4.25 (withdrawal closes on the last day of makeup week, 15 May 2026).
+- **Lahore Spring 2027 makeup week:** the corpus has no date. FAST?s public tentative schedule lists general term dates and leaves the makeup week unspecified. [FAST academic calendar](https://nu.edu.pk/Student/Calender). The date tool covers Spring, Summer and Fall 2026. The Spring 2026 file is a Lahore quiz and exam schedule, so it has no add/drop, freeze or withdrawal dates. For Spring, the tool can apply Rule 4.25 (withdrawal closes on the last day of makeup week, 15 May 2026).
 - **HEC national policies** (Undergraduate Education Policy, National Fee Refund Policy) are optional extras. They were not downloadable here.
 
 ## Rebuild

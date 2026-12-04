@@ -8,8 +8,8 @@ Grade points come from data/tools/grade_points.json, which copies Rule 2.3 of th
     required_gpa(prev_cgpa, prev_credits, target, next_credits) -> GPA needed next semester
 
 `courses` is a list of {"credit_hours": int, "grade": "B+"}.
-Not modelled yet (TODO if your test set needs it): Rule 2.7, where a repeated course
-replaces the earlier grade in the CGPA.
+For updated CGPA, a repeated course can include `previous_grade` for the attempt
+already counted in the prior CGPA, assuming the course has the same credit hours.
 """
 import json
 from functools import lru_cache
@@ -52,10 +52,22 @@ def sgpa(courses: list[dict]) -> dict:
 
 
 def updated_cgpa(prev_cgpa: float, prev_credits: int, courses: list[dict]) -> dict:
-    """CGPA is the credit-weighted average over all semesters (Rule 2.6)."""
+    """Combine prior credits with this semester and replace repeated grades (Rules 2.6–2.7)."""
     sem = sgpa(courses)
-    total_credits = prev_credits + sem["credits"]
-    cgpa = (prev_cgpa * prev_credits + sem["quality_points"]) / total_credits
+    replaced_credits = 0
+    replaced_quality = 0.0
+    for course in courses:
+        previous_grade = course.get("previous_grade")
+        if previous_grade is None or grade_points(course["grade"]) is None:
+            continue
+        previous_points = grade_points(previous_grade)
+        if previous_points is not None:
+            replaced_credits += course["credit_hours"]
+            replaced_quality += previous_points * course["credit_hours"]
+    if replaced_credits > prev_credits:
+        raise ValueError("Repeated-course credits exceed the number of prior GPA credits.")
+    total_credits = prev_credits + sem["credits"] - replaced_credits
+    cgpa = (prev_cgpa * prev_credits + sem["quality_points"] - replaced_quality) / total_credits
     return {"sgpa": sem["sgpa"], "cgpa": round(cgpa, 2), "total_credits": total_credits,
             "below_warning_threshold": cgpa < _table()["warning_threshold_cgpa"]}
 

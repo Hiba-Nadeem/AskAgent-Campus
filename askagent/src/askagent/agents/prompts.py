@@ -8,7 +8,7 @@ fee structure and refunds, admission schedule, BS/BBA programme study plans, and
 The tools are: a CGPA/SGPA calculator and a date calculator for add/drop, freeze and withdrawal deadlines.
 
 Choose one route:
-- "docs": the answer is in the documents.
+- "docs": a FAST-NUCES question that can be looked up, even if the requested period or detail may be missing.
 - "tool": only a calculation is needed (for example SGPA from given grades).
 - "both": needs a rule from the documents and a calculation (for example "Can I still withdraw on 15 March?").
 - "out_of_scope": not about FAST-NUCES academics, or unrelated (weather, general knowledge, other universities).
@@ -33,6 +33,8 @@ Answer ONLY from the numbered sources and tool results below.
 - If the sources do not contain the answer, reply exactly: "The documents do not cover this."
 - Do not use outside knowledge. Do not invent rules, dates or numbers.
 - Be short and direct: 1 to 5 sentences.
+- Apply the campus, programme and period the student specified. A past fee or calendar is evidence for its own period only.
+- If relevant sources conflict, cite each figure and explain what remains unresolved.
 - If a source is a derived calendar date (marked derived), say which rule it comes from."""
 
 VERIFY = """You check whether an answer is fully supported by the sources and tool results it was given.

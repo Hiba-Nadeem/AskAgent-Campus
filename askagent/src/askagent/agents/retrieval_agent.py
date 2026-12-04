@@ -10,12 +10,16 @@ from . import prompts
 from .state import AgentState
 
 
+def rewrite_query(question: str, previous_query: str = "", feedback: str = "") -> str:
+    user = f"Question: {question}"
+    if feedback:
+        user += f"\nFeedback from the failed check: {feedback}\nPrevious query: {previous_query}"
+    return get_llm().json("rewrite", prompts.REWRITE, user, fast=True).get("query") or question
+
+
 def retrieval_node(state: AgentState) -> dict:
     retries = state.get("retries", 0)
-    user = f"Question: {state['question']}"
-    if state.get("feedback"):
-        user += f"\nFeedback from the failed check: {state['feedback']}\nPrevious query: {state.get('search_query', '')}"
-    query = get_llm().json("rewrite", prompts.REWRITE, user, fast=True).get("query") or state["question"]
+    query = rewrite_query(state["question"], state.get("search_query", ""), state.get("feedback", ""))
     k = settings.top_k + 2 * retries
     chunks = retrieve(query, k)
     docs = ", ".join(f"{c['doc_id']}({c['score']})" for c in chunks)

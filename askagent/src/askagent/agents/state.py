@@ -11,7 +11,8 @@ class AgentState(TypedDict, total=False):
     route_reason: str
     search_query: str
     chunks: list[dict]          # retrieved chunks, in the order they are cited [1], [2], ...
-    chunk_grades: list[str]     # Part C (Corrective RAG): one grade per chunk
+    chunk_grades: list[str]     # grades for the input to the latest Corrective RAG pass
+    crag_requeries: int
     tool_calls: list[dict]      # [{"tool": "cgpa", "args": {...}}]
     tool_results: list[dict]    # [{"tool": ..., "args": ..., "result": ... or "error": ...}]
     answer: str

@@ -10,7 +10,7 @@ A running record of what was decided, what was done and how, for the report, the
 | Track | Track 1, Campus Assistant | Official, current and detailed documents. Reference answers can be checked against FAST's own rules. The tools' inputs (grade points, deadlines) come straight from the corpus. Track 2 (Travel) had thin Wikivoyage articles and no real price data. |
 | Paper (Part C) | Corrective RAG (Yan et al., 2024) | Grades chunks *before* answering, while our Verifier checks *after*, so V2 vs V3 is a clean comparison. Self-RAG and Adaptive-RAG overlap with the Router/Verifier. Lost in the Middle shows little with only 4 chunks. |
 | LLM | Groq `openai/gpt-oss-120b` (agents), `openai/gpt-oss-20b` (fast steps) | Groq shut down `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` on 2026-08-16 and recommends these as replacements. |
-| Judge | A different model family (`JUDGE_MODEL`, default `qwen/qwen3.6-27b`) | A model should not grade its own answers. |
+| Judge | A different model family (`JUDGE_MODEL`, default `qwen/qwen3.8-27b`) | A model should not grade its own answers. |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` | Named in the brief; free; runs on a laptop. |
 | Vector store | Chroma (persistent, cosine) | Keeps title, source and date metadata with every chunk. |
 | Chunk size | 150 words, 25-word overlap, never splitting a rule or table row | MiniLM truncates input at 256 word-pieces, so the brief's "about 300 tokens" would be cut off. 150 words is about 200 word-pieces, which leaves room for the title and heading that are embedded with each chunk. |
@@ -77,7 +77,7 @@ A running record of what was decided, what was done and how, for the report, the
 - **Answer + Verifier:** writes a cited answer ([1], [T1]), or "The documents do not cover this.". The verifier checks every claim. An unsupported answer goes back to Retrieval up to 2 times; after that it is returned with a note.
 
 **Tools** (`src/askagent/tools/`).
-- **CGPA:** uses the Rule 2.3 grade points from `data/tools/grade_points.json`. W, I, S and U are excluded from the GPA, as the rules say. Not yet modelled: Rule 2.7, where a repeated course replaces the old grade.
+- **CGPA:** uses the Rule 2.3 grade points from `data/tools/grade_points.json`. W, I, S and U are excluded from the GPA, as the rules say. Supports Rule 2.7 when the old grade is included in the given CGPA and the course credit weight is unchanged.
 - **Dates:** add/drop, freeze and withdrawal deadlines from `data/tools/academic_calendar_2026.json`. Spring dates that no calendar prints are worked out from a rule and marked as derived:
   - add/drop closes at the end of week 2 (Rule 4.19)
   - withdrawal closes on the last day of makeup week (Rule 4.25)
@@ -85,12 +85,10 @@ A running record of what was decided, what was done and how, for the report, the
 **Offline mode.** `LLM_BACKEND=mock` (a rule-based fake LLM) plus `EMBED_BACKEND=hash` run the whole graph without a key. The 17 tests in `tests/` use this mode. They check the tools against the rules, the chunking, and every route end to end.
 
 **Still to do.**
-1. Write 26 more test questions in `data/testset/testset.csv`, for 30 in total, with at least 8 tool questions and at least 4 unanswerable ones.
-2. Run the system with a real Groq key and tune the prompts on the test set.
-3. Implement Corrective RAG (the TODOs in `extensions/crag.py`).
-4. Run V1, V2 and V3. Score 10 answers by hand against the judge. Make the bar chart and pick 3 failure cases.
-5. Write the report (6 pages maximum) and the slides. Record a backup demo video.
-6. Register the group and track in the course sheet, if not done yet.
+1. Tune prompts against the documented live failures and validate changes on fresh questions.
+2. Independently score ten V3 answers using the generated worksheet. Live results and measured failure cases are included in the report.
+3. Confirm the original source bundle and the scope of the conflicting FYP rules with the team.
+4. Verify group registration in the course sheet. The offline backup walkthrough is available in docs/AskAgent-offline-demo.mp4.
 
 ## 4. Log
 
@@ -100,3 +98,8 @@ A running record of what was decided, what was done and how, for the report, the
   - Downloaded the sources; built and verified the 43-document website corpus.
   - Added the three 2026 calendars, bringing it to 46 documents.
   - Built the starter code, the tests and this repository.
+
+- **2026-12-04:**
+  - Expanded the benchmark to 30 questions with ten tool-assisted and four unanswerable cases.
+  - Implemented Corrective RAG and added tests for its three decisions.
+  - Added a version-comparison chart, human review worksheet, report draft and presentation draft.

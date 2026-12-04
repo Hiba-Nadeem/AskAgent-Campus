@@ -46,9 +46,48 @@ def test_graph_routes_end_to_end(index, question, route):
         assert state["tool_results"] and "error" not in state["tool_results"][0]
     if route in ("docs", "both"):
         assert state["chunks"]
+    if route == "both":
+        assert state["tool_results"][0]["result"]["date"] == "2026-12-09"
+
+
+def test_mock_uses_requested_date_and_semester_year():
+    from askagent.llm import MockLLM
+
+    model = MockLLM()
+    question = "Question: For Lahore Spring 2026, was a withdrawal on 18 May still within the deadline?"
+    assert model.json("router", "", question)["route"] == "both"
+    call = model.json("tool_args", "", question)["calls"][0]
+    assert call == {"tool": "academic_date", "args": {"action": "withdraw", "on_date": "2026-05-18"}}
 
 
 def test_graph_with_crag_runs(index):
     from askagent.graph import ask
     state = ask("What is the minimum CGPA to avoid academic warning?", use_crag=True)
     assert state["chunk_grades"] and state["answer"]
+
+
+@pytest.mark.parametrize("grade,expected,search_count", [
+    ("correct", ["original"], 0),
+    ("ambiguous", ["better", "original"], 1),
+    ("incorrect", ["better"], 1),
+])
+def test_crag_corrects_and_deduplicates(monkeypatch, grade, expected, search_count):
+    from askagent.extensions import crag
+
+    original = {"chunk_id": "original"}
+    better = {"chunk_id": "better"}
+    ignored = {"chunk_id": "ignored"}
+    labels = {"original": grade, "better": "correct", "ignored": "incorrect"}
+    searches = []
+    monkeypatch.setattr(crag, "grade_chunk", lambda question, chunk: labels[chunk["chunk_id"]])
+    monkeypatch.setattr(crag, "rewrite_query", lambda *args: "revised")
+
+    def retrieve(query, k):
+        searches.append((query, k))
+        return [original, better, ignored, better]
+
+    monkeypatch.setattr(crag, "retrieve", retrieve)
+    result = crag.crag_node({"question": "Question", "chunks": [original, ignored], "retries": 1})
+    assert [chunk["chunk_id"] for chunk in result["chunks"]] == expected
+    assert result.get("crag_requeries", 0) == search_count
+    assert searches == ([("revised", settings.top_k + 4)] if search_count else [])
