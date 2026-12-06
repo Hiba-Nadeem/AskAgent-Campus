@@ -52,3 +52,48 @@ def test_graph_with_crag_runs(index):
     from askagent.graph import ask
     state = ask("What is the minimum CGPA to avoid academic warning?", use_crag=True)
     assert state["chunk_grades"] and state["answer"]
+    assert state["crag_action"] == "correct" and state["crag_requeries"] == 0
+
+
+def test_crag_decide():
+    from askagent.extensions.crag import decide
+    assert decide(["incorrect", "correct", "ambiguous"]) == "correct"
+    assert decide(["incorrect", "ambiguous"]) == "ambiguous"
+    assert decide(["incorrect", "incorrect"]) == "incorrect"
+    assert decide([]) == "incorrect"
+
+
+def _fake_grader(monkeypatch, grade_fn):
+    """Replace the grader LLM: grade_fn(chunk) -> grade."""
+    from askagent.extensions import crag
+    monkeypatch.setattr(crag, "grade_chunks", lambda q, chunks: [grade_fn(c) for c in chunks])
+    return crag
+
+
+def test_crag_correct_keeps_only_correct_chunks(index, monkeypatch):
+    from askagent.retriever import retrieve
+    chunks = retrieve("deadline to withdraw from a course", k=4)
+    good = chunks[1]["chunk_id"]
+    crag = _fake_grader(monkeypatch, lambda c: "correct" if c["chunk_id"] == good else "incorrect")
+    out = crag.crag_node({"question": "withdraw deadline?", "chunks": chunks, "trace": []})
+    assert out["crag_action"] == "correct" and out["crag_requeries"] == 0
+    assert [c["chunk_id"] for c in out["chunks"]] == [good]
+
+
+def test_crag_incorrect_requeries_and_can_end_empty(index, monkeypatch):
+    from askagent.retriever import retrieve
+    chunks = retrieve("deadline to withdraw from a course", k=4)
+    crag = _fake_grader(monkeypatch, lambda c: "incorrect")
+    out = crag.crag_node({"question": "Who is the Director of the Lahore campus?", "chunks": chunks, "trace": []})
+    assert out["crag_action"] == "incorrect" and out["crag_requeries"] == 1
+    assert out["chunks"] == []  # nothing useful: the answer will say the documents do not cover it
+
+
+def test_crag_ambiguous_merges_without_duplicates(index, monkeypatch):
+    from askagent.retriever import retrieve
+    chunks = retrieve("semester freeze", k=4)
+    crag = _fake_grader(monkeypatch, lambda c: "ambiguous")
+    out = crag.crag_node({"question": "Can I freeze my semester?", "chunks": chunks, "trace": []})
+    ids = [c["chunk_id"] for c in out["chunks"]]
+    assert out["crag_action"] == "ambiguous" and out["crag_requeries"] == 1
+    assert len(ids) == len(set(ids)) and len(ids) > 0

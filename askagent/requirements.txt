@@ -8,6 +8,7 @@ python-dotenv>=1.0
 streamlit>=1.35
 pandas>=2.0
 matplotlib>=3.8
+markdown>=3.5        # docs/build_report.py (report PDF)
 
 # tests
 pytest>=8.0

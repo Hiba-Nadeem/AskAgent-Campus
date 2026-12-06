@@ -6,6 +6,7 @@ question back to the Retrieval Agent with feedback, at most MAX_RETRIES times.
 finalize_node runs when retries are used up and the answer is still unsupported.
 """
 import json
+import re
 
 from ..config import settings
 from ..llm import get_llm
@@ -29,7 +30,18 @@ def format_context(state: AgentState) -> str:
 def answer_node(state: AgentState) -> dict:
     user = f"Sources:\n{format_context(state)}\n\nQuestion: {state['question']}"
     answer = get_llm().text("answer", prompts.ANSWER, user)
-    return {"answer": answer, "trace": state.get("trace", []) + [f"answer: {answer[:120]}"]}
+    return {"answer": clean_citations(answer), "trace": state.get("trace", []) + [f"answer: {answer[:120]}"]}
+
+
+# characters gpt-oss puts in citations: full-width brackets, zero-width space, narrow no-break space
+_CITE_FIXES = {chr(0x3010): "[", chr(0x3011): "]", chr(0x200B): "", chr(0x202F): " "}
+
+
+def clean_citations(answer: str) -> str:
+    """gpt-oss sometimes writes citations with full-width brackets, spaces or invisible characters; make them [T1]."""
+    for bad, good in _CITE_FIXES.items():
+        answer = answer.replace(bad, good)
+    return re.sub(r"\[\s*(T?\d+)\s*\]", lambda m: f"[{m.group(1)}]", answer)
 
 
 def verifier_node(state: AgentState) -> dict:

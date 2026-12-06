@@ -9,10 +9,9 @@ venv/
 *.egg-info/
 .pytest_cache/
 
-# generated
+# generated (the vector index is rebuilt with python -m askagent.ingest;
+# eval/results and docs/*.png are kept because the report uses them)
 .chroma/
-eval/results/
-docs/graph.png
 
 # corpus source files: public PDFs are large, and the 2026 calendars were circulated
 # to students rather than published. Rebuild instructions: corpus_build/CORPUS_README.md
@@ -21,3 +20,7 @@ corpus_build/raw/
 # editors / OS
 .DS_Store
 .idea/
+
+# local run logs
+*.log
+docs/REPORT.html

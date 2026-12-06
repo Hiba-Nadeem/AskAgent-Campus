@@ -84,13 +84,23 @@ A running record of what was decided, what was done and how, for the report, the
 
 **Offline mode.** `LLM_BACKEND=mock` (a rule-based fake LLM) plus `EMBED_BACKEND=hash` run the whole graph without a key. The 17 tests in `tests/` use this mode. They check the tools against the rules, the chunking, and every route end to end.
 
-**Still to do.**
-1. Write 26 more test questions in `data/testset/testset.csv`, for 30 in total, with at least 8 tool questions and at least 4 unanswerable ones.
-2. Run the system with a real Groq key and tune the prompts on the test set.
-3. Implement Corrective RAG (the TODOs in `extensions/crag.py`).
-4. Run V1, V2 and V3. Score 10 answers by hand against the judge. Make the bar chart and pick 3 failure cases.
-5. Write the report (6 pages maximum) and the slides. Record a backup demo video.
-6. Register the group and track in the course sheet, if not done yet.
+**Part C: Corrective RAG** (`extensions/crag.py`). One fast-model call grades every retrieved chunk correct / ambiguous / incorrect.
+- **correct** (any chunk correct): keep only the correct chunks (our simplified "knowledge refinement").
+- **incorrect** (all incorrect): drop them, rewrite the query with feedback, search again with k = 8.
+- **ambiguous**: keep the ambiguous chunks and add one re-query.
+- Re-queried chunks are graded too. If nothing useful is left, the Answer Agent gets no chunks and says the documents do not cover it.
+- The paper's web-search fallback is replaced by a corpus re-query, because answers must cite FAST documents.
+- One grading call for all chunks (not one per chunk) keeps us inside the Groq free tier.
+
+**Part D additions.**
+- recall@k is measured on the *first* top-k search (`first_retrieval` in the state), because CRAG later removes chunks; "context recall" is measured on the chunks the Answer Agent finally sees.
+- Tool accuracy compares each tool's main value (`tools.primary_value`: required GPA, else CGPA, else SGPA; `allowed` for dates). The earlier check accepted any value in the result, so `answerable: True` made every date question pass.
+- V1 gets no faithfulness score: it is shown no sources.
+- `eval/plot_results.py` (bar chart), `eval/human_check.py` (10-answer judge check), `eval/failures.py` (failure candidates with traces).
+
+**Test set** (`data/testset/testset.csv`): 30 questions, 15 docs, 5 tool, 6 both, 4 unanswerable (11 need a tool). Every reference answer was checked against the corpus text, and `tests/test_tools.py` checks that every expected tool result is what the tool returns. Q14 (FYP-I credit hours) is the known 100 vs 103 inconsistency, on purpose.
+
+**CGPA tool:** Rule 2.7 is now modelled. A course with `"previous_grade"` replaces the old attempt in the CGPA.
 
 ## 4. Log
 
@@ -100,3 +110,11 @@ A running record of what was decided, what was done and how, for the report, the
   - Downloaded the sources; built and verified the 43-document website corpus.
   - Added the three 2026 calendars, bringing it to 46 documents.
   - Built the starter code, the tests and this repository.
+- **2026-12-07:**
+  - Implemented Corrective RAG (Part C) and tests for each of its branches.
+  - Wrote the 30-question test set. Fixed the tool-accuracy check. Added recall on the first search, the bar chart, the judge check and the failure-case scripts.
+  - Modelled Rule 2.7 (repeated courses) in the CGPA tool.
+  - Drafted the report (`docs/REPORT.md`).
+  - Ran V1/V2/V3 on the 30 questions with Groq (gpt-oss-120b / gpt-oss-20b, judge Qwen3.8-27B; Groq replaced qwen3.6 with qwen3.8). Correctness 2.73 / 4.53 / 4.43, faithfulness - / 5.00 / 4.87, refusals 75% / 100% / 100%. CRAG did not help overall; see the report's discussion and failure cases.
+  - Fixes found during the run: gpt-oss sometimes answers with a native tool call (Groq 400 tool_use_failed), so `llm.py` retries with a "no function calls" note, then the other model; citation characters are normalised in `answer_agent.clean_citations`.
+  - Still for the group: score `eval/results/human_check.csv` by hand, fill names, roll numbers, contribution statements and the judge-check sentence in `docs/REPORT.md`, then run `python docs/build_report.py`.

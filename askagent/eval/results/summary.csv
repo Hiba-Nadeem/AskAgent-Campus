@@ -1,0 +1,4 @@
+version,n,retrieval_ran,recall@k,context_recall,correctness,faithfulness,tool_accuracy,refusal_accuracy,false_refusals,mean_retries,crag_requeries,mean_seconds
+V1,30,,,,2.733,,,0.75,8,0.0,,0.623
+V2,30,22,1.0,1.0,4.533,5.0,1.0,1.0,0,0.1,,8.377
+V3,30,22,1.0,0.944,4.433,4.867,0.818,1.0,0,0.033,6,18.097

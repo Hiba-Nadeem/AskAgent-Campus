@@ -31,18 +31,38 @@ def _extract_json(raw: str) -> dict:
 
 class GroqLLM:
     def __init__(self, model: str, fast_model: str):
-        from langchain_groq import ChatGroq
-
         if not settings.groq_api_key or settings.groq_api_key.startswith("your_"):
             raise RuntimeError("GROQ_API_KEY is not set. Copy .env.example to .env and add your key, "
                                "or set LLM_BACKEND=mock to run offline.")
-        self.main = ChatGroq(model=model, temperature=0, api_key=settings.groq_api_key, max_retries=3)
-        self.fast = ChatGroq(model=fast_model, temperature=0, api_key=settings.groq_api_key, max_retries=3)
+        self.main = self._chat(model)
+        self.fast = self._chat(fast_model)
+
+    @staticmethod
+    def _chat(model: str):
+        from langchain_groq import ChatGroq
+
+        # gpt-oss models reason before answering; "low" keeps that short, which keeps us inside the
+        # free tier's 8,000 tokens per minute. max_retries waits out 429 rate-limit replies.
+        extra = {"reasoning_effort": settings.reasoning_effort} if "gpt-oss" in model else {}
+        return ChatGroq(model=model, temperature=0, api_key=settings.groq_api_key, max_retries=8, **extra)
+
+    NO_TOOLS = "\n\nDo not call any function or tool. Write your whole reply as plain text."
 
     def text(self, task: str, system: str, user: str, fast: bool = False) -> str:
-        model = self.fast if fast else self.main
-        reply = model.invoke([("system", system), ("human", user)])
-        return re.sub(r"<think>.*?</think>", "", reply.content, flags=re.S).strip()
+        from groq import BadRequestError
+
+        first, other = (self.fast, self.main) if fast else (self.main, self.fast)
+        # gpt-oss sometimes answers a prompt that talks about "tools" with a native function call, which
+        # Groq rejects (400 tool_use_failed). At temperature 0 the same prompt fails the same way, so
+        # retry with an explicit instruction, then with the other model.
+        attempts = [(first, system), (first, system + self.NO_TOOLS), (other, system + self.NO_TOOLS)]
+        for i, (model, sys_prompt) in enumerate(attempts):
+            try:
+                reply = model.invoke([("system", sys_prompt), ("human", user)])
+                return re.sub(r"<think>.*?</think>", "", reply.content, flags=re.S).strip()
+            except BadRequestError as e:
+                if "tool_use_failed" not in str(e) or i == len(attempts) - 1:
+                    raise
 
     def json(self, task: str, system: str, user: str, fast: bool = False) -> dict:
         system = system + "\n\nReply with one JSON object only. No text before or after it."
@@ -90,7 +110,7 @@ class MockLLM:
         if task in ("verify",):
             return {"supported": True, "unsupported_claims": [], "feedback": ""}
         if task == "crag_grade":
-            return {"grade": "correct"}
+            return {"grades": ["correct"] * user.count("Passage [")}
         if task == "judge":
             return {"correctness": 3, "faithfulness": 3, "reason": "mock judge"}
         return {}

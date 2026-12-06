@@ -19,5 +19,8 @@ def retrieval_node(state: AgentState) -> dict:
     k = settings.top_k + 2 * retries
     chunks = retrieve(query, k)
     docs = ", ".join(f"{c['doc_id']}({c['score']})" for c in chunks)
-    return {"search_query": query, "chunks": chunks,
-            "trace": state.get("trace", []) + [f"retrieval (try {retries + 1}, k={k}) query={query!r} -> {docs}"]}
+    out = {"search_query": query, "chunks": chunks,
+           "trace": state.get("trace", []) + [f"retrieval (try {retries + 1}, k={k}) query={query!r} -> {docs}"]}
+    if "first_retrieval" not in state:  # Part D recall@k is measured on the first top-k search
+        out["first_retrieval"] = [c["doc_id"] for c in chunks]
+    return out

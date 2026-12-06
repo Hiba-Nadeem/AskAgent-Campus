@@ -28,6 +28,30 @@ def test_updated_cgpa_and_required_gpa():
     assert need["required_gpa"] == 4.8 and not need["achievable"]
 
 
+def test_repeated_course_replaces_old_grade_rule_2_7():
+    # 30 credits at 2.0 included a 3-credit D; repeating it for an A removes the D's 3 points and 3 credits
+    r = cgpa.updated_cgpa(2.0, 30, [{"credit_hours": 3, "grade": "A", "previous_grade": "D"}])
+    assert r["total_credits"] == 30 and r["cgpa"] == round((60 - 3 + 12) / 30, 2)
+    assert r["repeated_courses_replaced"] == ["D->A"]
+
+
+def test_testset_tool_answers_match_the_tools():
+    """Every expected_tool_result in the test set is what the tool really returns for tool_args."""
+    import csv
+    import json
+
+    from askagent.config import ROOT
+    from askagent.tools import TOOLS, primary_value
+    rows = list(csv.DictReader(open(ROOT / "data" / "testset" / "testset.csv", encoding="utf-8")))
+    assert len(rows) == 30
+    assert sum(1 for r in rows if r["tool_name"]) >= 8
+    assert sum(1 for r in rows if r["type"] == "unanswerable") >= 4
+    for r in (r for r in rows if r["tool_name"]):
+        result = TOOLS[r["tool_name"]](json.loads(r["tool_args"]))
+        assert str(primary_value(r["tool_name"], result)) == r["expected_tool_result"] or \
+            abs(float(primary_value(r["tool_name"], result)) - float(r["expected_tool_result"])) < 0.01, (r["q_id"], result)
+
+
 def test_unknown_grade_raises():
     with pytest.raises(ValueError):
         cgpa.grade_points("E")

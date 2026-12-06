@@ -7,9 +7,9 @@ Grade points come from data/tools/grade_points.json, which copies Rule 2.3 of th
     updated_cgpa(prev_cgpa, prev_credits, courses)  -> CGPA after this semester
     required_gpa(prev_cgpa, prev_credits, target, next_credits) -> GPA needed next semester
 
-`courses` is a list of {"credit_hours": int, "grade": "B+"}.
-Not modelled yet (TODO if your test set needs it): Rule 2.7, where a repeated course
-replaces the earlier grade in the CGPA.
+`courses` is a list of {"credit_hours": int, "grade": "B+"}. A repeated course can carry
+"previous_grade": "D": by Rule 2.7 only the most recent attempt counts, so updated_cgpa
+removes the old attempt's points and credits from the earlier CGPA before adding the new grade.
 """
 import json
 from functools import lru_cache
@@ -52,12 +52,22 @@ def sgpa(courses: list[dict]) -> dict:
 
 
 def updated_cgpa(prev_cgpa: float, prev_credits: int, courses: list[dict]) -> dict:
-    """CGPA is the credit-weighted average over all semesters (Rule 2.6)."""
+    """CGPA is the credit-weighted average over all semesters (Rule 2.6); a repeat replaces the old grade (Rule 2.7)."""
     sem = sgpa(courses)
+    prev_quality = prev_cgpa * prev_credits
+    replaced = []
+    for c in courses:
+        old = c.get("previous_grade")
+        old_points = grade_points(old) if old else None
+        if old_points is not None and grade_points(c["grade"]) is not None:
+            prev_quality -= old_points * c["credit_hours"]
+            prev_credits -= c["credit_hours"]
+            replaced.append(f"{old}->{c['grade']}")
     total_credits = prev_credits + sem["credits"]
-    cgpa = (prev_cgpa * prev_credits + sem["quality_points"]) / total_credits
+    cgpa = (prev_quality + sem["quality_points"]) / total_credits
     return {"sgpa": sem["sgpa"], "cgpa": round(cgpa, 2), "total_credits": total_credits,
-            "below_warning_threshold": cgpa < _table()["warning_threshold_cgpa"]}
+            "below_warning_threshold": cgpa < _table()["warning_threshold_cgpa"],
+            "repeated_courses_replaced": replaced}
 
 
 def required_gpa(prev_cgpa: float, prev_credits: int, target_cgpa: float, next_credits: int) -> dict:

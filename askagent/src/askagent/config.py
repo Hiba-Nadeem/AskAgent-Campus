@@ -19,7 +19,8 @@ class Settings:
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
     llm_model: str = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
     llm_model_fast: str = os.getenv("LLM_MODEL_FAST", "openai/gpt-oss-20b")
-    judge_model: str = os.getenv("JUDGE_MODEL", "qwen/qwen3.6-27b")
+    judge_model: str = os.getenv("JUDGE_MODEL", "qwen/qwen3.8-27b")
+    reasoning_effort: str = os.getenv("REASONING_EFFORT", "low")  # gpt-oss models only: low | medium | high
 
     embed_backend: str = os.getenv("EMBED_BACKEND", "minilm")
     embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
